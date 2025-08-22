@@ -7,7 +7,7 @@ use App\Http\Controllers\API\VehicalController;
 
 Route::get('/vehical-list', [VehicalController::class,'vehicalList'])->middleware('auth:sanctum');
 
-Route::post('/vehical-map/{vehicalNo}', [VehicalController::class,'vehicalLis'])->middleware('auth:sanctum');
+Route::post('/vehical-map/{vehicalNo}', [VehicalController::class,'vehicalMap'])->middleware('auth:sanctum');
      
 Route::get('/vehical-matrixview', [VehicalController::class,'matrixView'])->middleware('auth:sanctum');
 

@@ -539,7 +539,7 @@
                                         <div class="form-floating">
                                             <input type="tel" class="shadow-sm form-control" id="mobile"
                                                 name="customerMobile" placeholder="Enter Mobile"
-                                                value="{{ old('customerMobile') }}">
+                                                value="{{ old('customerMobile') }}" autocomplete="off">
                                             <label for="mobile" class="text-muted small">Mobile Number <span
                                                     class="text-danger">*</span></label>
                                             @error('customerMobile')
@@ -565,7 +565,8 @@
                                     <div class="col-md-4">
                                         <div class="form-floating">
                                             <input type="text" class="bg-light shadow-sm form-control" name="country"
-                                                id="country" value="{{ old('country') }}" readonly>
+                                                id="country" value="{{ old('country') }}" readonly autocomplete="off"
+                                                onkeydown="return false;">
                                             <label for="country" class="text-muted small">Country <span
                                                     class="text-danger">*</span></label>
                                             @error('country')
@@ -578,7 +579,8 @@
                                     <div class="col-md-4">
                                         <div class="form-floating">
                                             <input type="text" class="bg-light shadow-sm form-control" name="state"
-                                                id="state" value="{{ old('state') }}" readonly>
+                                                id="state" value="{{ old('state') }}" readonly autocomplete="off"
+                                                onkeydown="return false;">
                                             <label for="state" class="text-muted small">State/Region <span
                                                     class="text-danger">*</span></label>
                                             @error('state')
@@ -592,8 +594,9 @@
                                     <div class="col-md-4">
                                         <div class="form-floating">
                                             <input type="text" class="bg-light shadow-sm form-control"
-                                                name="coustomerDistrict" id="district" readonly
-                                                value="{{ old('coustomerDistrict') }}">
+                                                name="coustomerDistrict" id="district"
+                                                value="{{ old('coustomerDistrict') }}" readonly autocomplete="off"
+                                                onkeydown="return false;">
                                             <label for="district" class="text-muted small">District <span
                                                     class="text-danger">*</span></label>
                                             @error('coustomerDistrict')
@@ -1087,7 +1090,7 @@
                                         `
                                                                                                                                                                     <option value="${distributer.id}">${distributer.business_name}</option>
                                                                                                                                                                     `
-                                        );
+                                    );
                                 });
                             }
                         });
@@ -1115,7 +1118,7 @@
                                             `
                                                                                                                                                                                         <option value="${dealer.id}" country="${dealer.country}" state="${dealer.state}" dis="${dealer.district}" rto="${dealer.rto_devision}" >${dealer.business_name}</option>
                                                                                                                                                                                     `
-                                            );
+                                        );
                                     });
                                 } else {
                                     alert('No dealers found for the selected distributor.');
@@ -1196,7 +1199,7 @@
                                         `
                                                                                                                                                                                                 <option value="${device.barcode.id}">${device.barcode.IMEINO}</option>
                                                                                                                                                                                             `
-                                        );
+                                    );
                                 });
                             } else {
                                 // No distributors found
@@ -1226,7 +1229,7 @@
                                         `
                                                                                                                                                                                                 <option value="${technician.id}" name="${technician.name}" email="${technician.email}" mobile="${technician.mobile}">${technician.name}</option>
                                                                                                                                                                                             `
-                                        );
+                                    );
                                 });
                             } else {
                                 // No distributors found
@@ -1496,7 +1499,7 @@
                     const email = $(this).val();
                     if (email) {
                         fetchCustomerData('/manufacturer/fetch-customer-by-email',
-                        email); // Replace with your API endpoint
+                            email); // Replace with your API endpoint
                     }
                 });
 
@@ -1505,7 +1508,7 @@
                     const mobile = $(this).val();
                     if (mobile) {
                         fetchCustomerData('/manufacturer/fetch-customer-by-mobile',
-                        mobile); // Replace with your API endpoint
+                            mobile); // Replace with your API endpoint
                     }
                 });
             });

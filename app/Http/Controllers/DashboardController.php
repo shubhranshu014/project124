@@ -159,6 +159,9 @@ class DashboardController extends Controller
             ->where('manuf_id', auth('manufacturer')->user()->id)
             ->get();
 
+
+
+        
         //Optional: Flatten all technicians if needed
         $allTechnicians = collect();
 

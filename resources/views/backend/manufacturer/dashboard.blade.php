@@ -22,10 +22,11 @@
                     <i class="bi bi-person-lines-fill text-info display-5 mb-2"></i>
                     <h6 class="fw-bold text-info">Total Dealer</h6>
                     @php
-                        foreach ($distributors as $distributor) {
-                            echo  count($distributor->dealers);
+                        echo 'N/A';
+                        // foreach ($distributors as $distributor) {
+                        //     echo  count($distributor->dealers);
                             
-                        }
+                        // }
                     @endphp
                 </div>
             </div>

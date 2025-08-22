@@ -5,7 +5,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Wemis</title>
+    <title>Wemis-Manufacturer</title>
     <!-- base:css -->
     <link rel="stylesheet" href="{{ url('vendors/mdi/css/materialdesignicons.min.css') }}">
     {{--
@@ -192,6 +192,20 @@
         }
     </style>
 
+    <style>
+        /* Position nested dropdowns properly */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu>.dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-left: 0.1rem;
+            margin-right: 0.1rem;
+        }
+    </style>
+
 
 </head>
 
@@ -314,8 +328,8 @@
                                             <i class="mdi mdi-magnify"></i>
                                         </span>
                                     </div>
-                                    <input type="text" class="form-control" placeholder="search" aria-label="search"
-                                        aria-describedby="search">
+                                    <input type="text" class="form-control" placeholder="search"
+                                        aria-label="search" aria-describedby="search">
                                 </div>
                             </li>
                         </ul>
@@ -368,10 +382,12 @@
                                         <i class="text-primary mdi mdi-settings"></i>
                                         Settings
                                     </a>
-                                    <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                    <a class="dropdown-item" href="{{ route('logout') }}"
+                                        onclick="event.preventDefault();
 					                     document.getElementById('logout-form').submit();">
                                         <i class="me-2 text-primary mdi mdi-logout"></i> Signout </a>
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                        class="d-none">
                                         @csrf
                                     </form>
                                 </div>
@@ -396,18 +412,160 @@
                     <div class="collapse navbar-collapse" id="bottomNavbar">
                         <ul class="navbar-nav">
                             <!-- Dashboard -->
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('manufacturer.dashboard') }}">
-                                    <div class="nav-icon">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                                    role="button" id="dashboardDropdown" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <div class="nav-icon me-2">
                                         <i class="fas fa-gauge-high"></i>
                                     </div>
                                     <span class="nav-text">Dashboard</span>
                                 </a>
+                                <ul class="dropdown-menu shadow-lg border-0 rounded-2"
+                                    aria-labelledby="dashboardDropdown">
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center"
+                                            href="{{ route('manufacturer.dashboard') }}">
+                                            <i class="me-2 fas fa-users text-primary"></i>
+                                            <span>Status Dashboard</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" href="#">
+                                            <i class="me-2 fas fa-store text-success"></i>
+                                            <span>CCC Dashboard</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" href="#">
+                                            <i class="me-2 fas fa-user-gear text-warning"></i>
+                                            <span>Monitoring Dashboard</span>
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
+
+                            <style>
+                                .dropdown-submenu {
+                                    position: relative;
+                                }
+
+                                .dropdown-submenu>.dropdown-menu {
+                                    left: 100%;
+                                    top: 0;
+                                    margin-top: -6px;
+                                }
+
+                                .dropdown-submenu:hover>.dropdown-menu,
+                                .dropdown-submenu>a:focus+.dropdown-menu {
+                                    display: block;
+                                }
+                            </style>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" id="reportsDropdown"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="nav-icon me-2">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <span class="nav-text">Reports</span>
+                                </a>
+
+                                <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+
+                                    <!-- VLTD Report -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">VLTD Report</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Active Device</a></li>
+                                            <li><a class="dropdown-item" href="#">Offline Device</a></li>
+                                            <li><a class="dropdown-item" href="#">Installation Device</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- Alerts Report -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">Alerts Report</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Over Speed</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- ELITE -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">ELITE</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Device Temper</a></li>
+                                            <li><a class="dropdown-item" href="#">Panic History</a></li>
+                                            <li><a class="dropdown-item" href="#">Cumulative Panic History
+                                                    Reports</a></li>
+                                            <li><a class="dropdown-item" href="#">Non-working Device</a></li>
+                                            <li><a class="dropdown-item" href="#">Device Health Reports</a></li>
+                                            <li><a class="dropdown-item" href="#">Device Alert Report</a></li>
+                                            <li><a class="dropdown-item" href="#">Disconnect from Main
+                                                    Battery</a></li>
+                                            <li><a class="dropdown-item" href="#">Low Internal Battery</a></li>
+                                            <li><a class="dropdown-item" href="#">Internal Battery Charged
+                                                    Again</a></li>
+                                            <li><a class="dropdown-item" href="#">Connect Back to Main
+                                                    Battery</a></li>
+                                            <li><a class="dropdown-item" href="#">Ignition ON</a></li>
+                                            <li><a class="dropdown-item" href="#">GPS Box Opened</a></li>
+                                            <li><a class="dropdown-item" href="#">Emergency ON</a></li>
+                                            <li><a class="dropdown-item" href="#">Emergency OFF</a></li>
+                                            <li><a class="dropdown-item" href="#">Harsh Braking</a></li>
+                                            <li><a class="dropdown-item" href="#">Harsh Acceleration</a></li>
+                                            <li><a class="dropdown-item" href="#">Rash Turning</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- Fencing Alert Report -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">Fencing Alert Report</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Areafence In/Entry</a></li>
+                                            <li><a class="dropdown-item" href="#">Areafence Out/Exit</a></li>
+                                            <li><a class="dropdown-item" href="#">Route Fence Report</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- ACC Report -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">ACC Report</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Engine CUT by Air</a></li>
+                                            <li><a class="dropdown-item" href="#">Engine ON by Air</a></li>
+                                            <li><a class="dropdown-item" href="#">AC CUT by Air</a></li>
+                                            <li><a class="dropdown-item" href="#">AC OFF by Air</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- Engine Temperature -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">Engine Temperature</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Coolant Temperature</a></li>
+                                        </ul>
+                                    </li>
+
+                                    <!-- Tracking Report -->
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-item">Tracking Report</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Live Tracking</a></li>
+                                            <li><a class="dropdown-item" href="#">Route Playback</a></li>
+                                            <li><a class="dropdown-item" href="#">Matrix View</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+
+
 
                             <!-- Barcode Dropdown -->
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown">
                                     <div class="nav-icon">
                                         <i class="fas fa-barcode"></i>
                                     </div>
@@ -416,12 +574,12 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a class="dropdown-item" href="{{route('manage.barcode')}}">
+                                        <a class="dropdown-item" href="{{ route('manage.barcode') }}">
                                             <i class="me-2 fa-list-check fas"></i>Manage Barcode
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="{{route('barcode.allocate')}}">
+                                        <a class="dropdown-item" href="{{ route('barcode.allocate') }}">
                                             <i class="me-2 fas fa-share-nodes"></i>Allocate Barcode
                                         </a>
                                     </li>
@@ -445,7 +603,8 @@
 
                             <!-- Subscription Dropdown -->
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown">
                                     <div class="nav-icon">
                                         <i class="fas fa-credit-card"></i>
                                     </div>
@@ -454,7 +613,7 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a class="dropdown-item" href="{{route('subscriptions')}}">
+                                        <a class="dropdown-item" href="{{ route('subscriptions') }}">
                                             <i class="me-2 fas fa-file-invoice-dollar"></i>Subscription
                                         </a>
                                     </li>
@@ -463,7 +622,8 @@
 
                             <!-- Members Dropdown -->
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown">
                                     <div class="nav-icon">
                                         <i class="fas fa-id-badge"></i>
                                     </div>
@@ -491,7 +651,8 @@
 
                             <!-- Manage Device Dropdown -->
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown">
                                     <div class="nav-icon">
                                         <i class="fas fa-plug"></i>
                                     </div>
@@ -500,7 +661,7 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a class="dropdown-item" href="{{route('map.device')}}">
+                                        <a class="dropdown-item" href="{{ route('map.device') }}">
                                             <i class="me-2 fas fa-map-location-dot"></i>Map Device
                                         </a>
                                     </li>
@@ -537,7 +698,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="settingsModalRto" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+    <div class="modal fade" id="settingsModalRto" tabindex="-1" aria-labelledby="settingsModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -589,28 +751,28 @@
     <script src="{{ url('/multiselect/js/chosen.jquery.min.js') }}"></script>
     <script src="{{ url('/multiselect/js/main.js') }}"></script>
     <script>
-        window.setTimeout(function () {
-            $(".alert").fadeTo(500, 0).slideUp(500, function () {
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function() {
                 $(this).remove();
             });
         }, 4000); // 4 seconds
     </script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const forms = document.querySelectorAll('form');
-    
-            forms.forEach(function (form) {
+
+            forms.forEach(function(form) {
                 let isSubmitting = false;
-    
-                form.addEventListener('submit', function (e) {
+
+                form.addEventListener('submit', function(e) {
                     const submitButton = form.querySelector('button[type="submit"]');
                     if (isSubmitting) {
                         e.preventDefault(); // Already submitted
                         return;
                     }
-    
+
                     isSubmitting = true; // Flag set
-    
+
                     if (submitButton) {
                         submitButton.disabled = true;
                         submitButton.innerText = 'Submitting...';
@@ -620,32 +782,44 @@
         });
     </script>
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             const states = {
                 china: ['Beijing'],
                 india: [
-                    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat',
+                    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa',
+                    'Gujarat',
                     'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Maharashtra',
                     'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab',
-                    'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Tripura', 'Telangana', 'Uttar Pradesh', 'Uttarakhand',
-                    'West Bengal', 'Andaman & Nicobar (UT)', 'Chandigarh (UT)', 'Dadra & Nagar Haveli and Daman & Diu (UT)',
-                    'Delhi [National Capital Territory (NCT)]', 'Jammu & Kashmir (UT)', 'Ladakh (UT)', 'Lakshadweep (UT)', 'Puducherry (UT)'
+                    'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Tripura', 'Telangana', 'Uttar Pradesh',
+                    'Uttarakhand',
+                    'West Bengal', 'Andaman & Nicobar (UT)', 'Chandigarh (UT)',
+                    'Dadra & Nagar Haveli and Daman & Diu (UT)',
+                    'Delhi [National Capital Territory (NCT)]', 'Jammu & Kashmir (UT)', 'Ladakh (UT)',
+                    'Lakshadweep (UT)', 'Puducherry (UT)'
                 ]
             };
 
             const districts = {
-                "Andhra Pradesh": ['Chittoor', 'East Godavari', 'Guntur', 'Krishna', 'Kurnool', 'Nellore', 'Prakasam', 'Srikakulam'],
+                "Andhra Pradesh": ['Chittoor', 'East Godavari', 'Guntur', 'Krishna', 'Kurnool', 'Nellore',
+                    'Prakasam', 'Srikakulam'
+                ],
                 "Maharashtra": ['Mumbai', 'Pune', 'Nagpur', 'Thane', 'Nashik', 'Solapur', 'Satara'],
                 "Tamil Nadu": ['Chennai', 'Coimbatore', 'Madurai', 'Salem', 'Trichy', 'Erode'],
-                "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Debagarh", "Dhenkanal",
-                    "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara",
-                    "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada",
-                    "Puri", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"],
+                "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack",
+                    "Debagarh", "Dhenkanal",
+                    "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal",
+                    "Kendrapara",
+                    "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur",
+                    "Nayagarh", "Nuapada",
+                    "Puri", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"
+                ],
                 "Karnataka": ['Bagalkot', 'Ballari', 'Belagavi', 'Bengaluru Rural', 'Bengaluru Urban', 'Bidar',
                     'Chamarajanagar', 'Chikballapur', 'Chikkamagaluru', 'Chitradurga', 'Dakshina Kannada',
-                    'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi', 'Kodagu', 'Kolar', 'Koppal',
+                    'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi', 'Kodagu', 'Kolar',
+                    'Koppal',
                     'Mandya', 'Mysuru', 'Raichur', 'Ramanagara', 'Shivamogga', 'Tumakuru', 'Udupi',
-                    'Uttara Kannada', 'Vijayanagara', 'Yadgir']
+                    'Uttara Kannada', 'Vijayanagara', 'Yadgir'
+                ]
             };
 
             function populateDropdown(selector, items, placeholder = 'Select') {
@@ -658,9 +832,9 @@
                     }));
                 });
             }
-            
+
             // Country -> State
-            $('.country').on('change', function () {
+            $('.country').on('change', function() {
                 const selectedCountry = this.value.toLowerCase();
                 const stateList = states[selectedCountry] || [];
                 populateDropdown('.state', stateList, 'Select State');
@@ -669,7 +843,7 @@
             });
 
             // State -> District
-            $('.state').on('change', function () {
+            $('.state').on('change', function() {
                 const selectedState = this.value;
                 const districtList = districts[selectedState] || [];
                 if (districtList.length) {
@@ -681,7 +855,7 @@
             });
 
             // District -> RTO via AJAX
-            $('.district').on('change', function () {
+            $('.district').on('change', function() {
                 const selectedDistrict = this.value;
                 $('.rto').empty().append('<option value="">Loading...</option>');
 
@@ -689,14 +863,15 @@
                     $.ajax({
                         url: `/fetch/rto/${selectedDistrict}`,
                         type: 'GET',
-                        success: function (response) {
+                        success: function(response) {
                             if (Array.isArray(response) && response.length > 0) {
-                                populateDropdown('.rto', response.map(r => r.rto), 'Select RTO');
+                                populateDropdown('.rto', response.map(r => r.rto),
+                                    'Select RTO');
                             } else {
                                 populateDropdown('.rto', [], 'No RTOs available');
                             }
                         },
-                        error: function () {
+                        error: function() {
                             populateDropdown('.rto', [], 'Error fetching RTO data');
                         }
                     });

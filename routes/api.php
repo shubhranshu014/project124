@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\LoginController;
 use App\Http\Controllers\API\VehicalController;
 
-Route::get('/vehical-list', [VehicalController::class,'vehicalList'])->middleware('auth:sanctum');
+Route::get('/vehical-list', [VehicalController::class,'vehicleList'])->middleware('auth:sanctum');
 
 Route::post('/vehical-map/{vehicalNo}', [VehicalController::class,'vehicalMap'])->middleware('auth:sanctum');
      
@@ -18,5 +18,10 @@ Route::post('/stopage/{imeiNo}', [VehicalController::class,'stopage'])->middlewa
 
 Route::post('/over-speed/{imeiNo}', [VehicalController::class,'overSpeed'])->middleware('auth:sanctum');
 
+Route::get('geofences/{imeiNo}', [VehicalController::class,'geofences'])->middleware('auth:sanctum');
+
+Route::post('/check-geofence', [VehicalController::class,'checkGeofence'])->middleware('auth:sanctum');
+
+Route::get('/sos-alert/{imeiNo}', [VehicalController::class,'sosAlert'])->middleware('auth:sanctum');
 
 Route::post('/login', [LoginController::class,'login']);

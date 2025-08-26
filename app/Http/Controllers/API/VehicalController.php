@@ -22,9 +22,8 @@ class VehicalController extends Controller
     /**
      * Vehicle list
      */
-    public function vehicalList(Request $request)
+    public function vehicleList(Request $request)
     {
-
         $vehicles = $this->deviceService->vehicalList();
         return  response()->json([
             'vehicles' => $vehicles,
@@ -36,5 +35,53 @@ class VehicalController extends Controller
     public function vehicalMap($vehicalNo)
     {
         return $this->deviceService->vehicalMap($vehicalNo);
+    }
+
+    public function matrixView()
+    {
+        return $this->deviceService->matrixView();
+    }
+
+
+    /**
+     * Route playback for today
+     */
+    public function routePlayBack($imeiNo)
+    {
+        return $this->deviceService->routePlayBack($imeiNo);
+    }
+
+    /**
+     * Stopage report for today
+     */
+    public function stopage($imeiNo)
+    {
+        return $this->deviceService->stopage($imeiNo);
+    }
+
+    /**
+     * Overspeed report for today
+     */
+    public function overSpeed($imeiNo)
+    {
+       return $this->deviceService->overSpeed($imeiNo);
+    }
+
+    public function checkGeofence(Request $request, $imeiNo)
+    {
+        $request->validate([
+            'latitude'  => 'required|numeric',
+            'longitude' => 'required|numeric',
+        ]);
+
+        $lat = $request->input('latitude');
+        $lng = $request->input('longitude');
+
+        return response()->json($this->deviceService->checkGeofence($lat, $lng, $imeiNo));
+    }
+
+    public function sosAlert($imeiNo)
+    {
+        return $this->deviceService->sosAlert($imeiNo);
     }
 }
